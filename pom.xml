@@ -73,6 +73,9 @@
         <kotlin.compiler.apiVersion>2.4</kotlin.compiler.apiVersion>
         <kotlin.compiler.incremental>true</kotlin.compiler.incremental>
         <kotlin.compiler.jvmTarget>27</kotlin.compiler.jvmTarget>
+
+        <!-- Managed for MockK, see dependencyManagement -->
+        <byte-buddy.version>1.18.17</byte-buddy.version>
     </properties>
     <repositories>
         <repository>
@@ -520,6 +523,19 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- MockK 1.14.13 pulls Byte Buddy 1.18.2, which cannot instrument classes newer than Java 26 (class file 70).
+                 Remove once MockK itself depends on a Byte Buddy supporting our Java release.
+                 Release notes: https://github.com/raphw/byte-buddy/releases -->
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.bytebuddy</groupId>
+                <artifactId>byte-buddy-agent</artifactId>
+                <version>${byte-buddy.version}</version>
+            </dependency>
             <!-- Release notes: https://docs.junit.org/current/release-notes/index.html -->
             <dependency>
                 <groupId>org.junit</groupId>
