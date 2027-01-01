@@ -75,7 +75,7 @@
         <kotlin.compiler.jvmTarget>27</kotlin.compiler.jvmTarget>
 
         <!-- Managed for MockK, see dependencyManagement -->
-        <byte-buddy.version>1.18.17</byte-buddy.version>
+        <byte-buddy.version>1.18.18</byte-buddy.version>
     </properties>
     <repositories>
         <repository>
